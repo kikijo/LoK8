@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoK8 — Location Evidence Analysis for Investigators & Loss Adjusters</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --navy2:   #132338;
+      --blue:    #0082C8;
+      --blue-lt: #00A8E8;
+      --accent:  #00C9A7;
+      --red:     #E84040;
+      --white:   #FFFFFF;
+      --grey1:   #F4F6F9;
+      --grey2:   #DDE3EC;
+      --grey3:   #8A9BB0;
+      --text:    #1A2B40;
+      --radius:  6px;
+      --font:    'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 34px; height: 34px; background: var(--blue-lt); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: var(--navy);
+    }
+    .logo-text { font-size: 18px; font-weight: 700; color: var(--white); }
+    .logo-text span { color: var(--blue-lt); }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    nav ul a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue-lt) !important; color: var(--navy) !important;
+      padding: 9px 20px; border-radius: var(--radius);
+      font-weight: 700 !important; font-size: 13px !important;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse 60% 60% at 80% 40%, rgba(0,168,232,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 15% 70%, rgba(232,64,64,0.05) 0%, transparent 60%);
+      padding: 90px 5% 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(0,168,232,0.12); border: 1px solid rgba(0,168,232,0.25);
+      color: var(--blue-lt); font-size: 11px; font-weight: 700;
+      letter-spacing: 1.4px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.2vw, 42px); font-weight: 800;
+      color: var(--white); line-height: 1.15; letter-spacing: -0.4px; margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--blue-lt); }
+    .hero-sub { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.72; margin-bottom: 34px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--blue-lt); color: var(--navy); font-weight: 700; font-size: 15px;
+      padding: 14px 28px; border-radius: var(--radius); text-decoration: none;
+      border: none; cursor: pointer; transition: background 0.2s, transform 0.1s; display: inline-block;
+    }
+    .btn-primary:hover { background: #00BBF5; transform: translateY(-1px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.75); font-weight: 600; font-size: 15px;
+      padding: 14px 24px; border-radius: var(--radius); text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.18); transition: border-color 0.2s, color 0.2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.45); color: var(--white); }
+
+    /* Hero visual — case triage panel */
+    .hero-visual {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 24px; overflow: hidden;
+    }
+    .panel-bar {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+    }
+    .panel-title { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+    .panel-live { font-size: 11px; color: var(--accent); display: flex; align-items: center; gap: 5px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+    .fail-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px; border-radius: 8px; margin-bottom: 10px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .fail-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .fail-label { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 4px; }
+    .fail-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+    .fail-flag {
+      margin-left: auto; font-size: 10px; font-weight: 700;
+      padding: 3px 9px; border-radius: 20px; flex-shrink: 0; margin-top: 2px;
+      white-space: nowrap;
+    }
+    .flag-red   { background: rgba(232,64,64,0.15); color: #FF6B6B; border: 1px solid rgba(232,64,64,0.25); }
+    .flag-amber { background: rgba(255,165,0,0.15); color: #FFB347; border: 1px solid rgba(255,165,0,0.25); }
+
+    /* EDUCATION SECTION — how location evidence fails */
+    .edu { background: var(--navy2); padding: 80px 5%; }
+    .edu-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+    .edu-title { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; color: var(--white); margin-bottom: 14px; }
+    .edu-sub { font-size: 16px; color: rgba(255,255,255,0.55); max-width: 640px; line-height: 1.7; margin-bottom: 52px; }
+
+    .fail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .fail-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 26px;
+    }
+    .fail-card-icon { font-size: 26px; margin-bottom: 14px; display: block; }
+    .fail-card h3 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .fail-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+    .fail-card .tag {
+      display: inline-block; margin-top: 12px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 20px;
+      background: rgba(232,64,64,0.12); color: #FF6B6B; border: 1px solid rgba(232,64,64,0.2);
+    }
+
+    /* VALUE PROPS */
+    section.value { padding: 80px 5%; }
+    .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    .section-title { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; color: var(--navy); margin-bottom: 14px; letter-spacing: -0.3px; }
+    .section-sub { font-size: 16px; color: #4A5F78; line-height: 1.7; max-width: 600px; margin-bottom: 48px; }
+
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card {
+      border: 1.5px solid var(--grey2); border-radius: 10px; padding: 28px;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .value-card:hover { box-shadow: 0 8px 28px rgba(0,130,200,0.1); transform: translateY(-3px); border-color: var(--blue); }
+    .v-icon { font-size: 26px; margin-bottom: 16px; }
+    .value-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .value-card p { font-size: 14px; color: #4A5F78; line-height: 1.7; }
+
+    /* WHO */
+    .who { background: var(--grey1); padding: 80px 5%; }
+    .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .who-card {
+      background: var(--white); border: 1px solid var(--grey2); border-radius: 10px;
+      padding: 28px; text-align: center;
+    }
+    .who-avatar { font-size: 36px; margin-bottom: 14px; }
+    .who-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .who-card p { font-size: 13px; color: #4A5F78; line-height: 1.65; }
+    .who-card ul { list-style: none; margin-top: 14px; text-align: left; }
+    .who-card ul li {
+      font-size: 13px; color: #4A5F78; padding: 5px 0;
+      border-bottom: 1px solid var(--grey2); line-height: 1.4;
+    }
+    .who-card ul li:last-child { border-bottom: none; }
+    .who-card ul li::before { content: "→ "; color: var(--blue); font-weight: 700; }
+
+    /* HOW */
+    .how { padding: 80px 5%; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+    .steps::before {
+      content: ''; position: absolute; top: 35px; left: 12%; right: 12%;
+      height: 2px; background: var(--grey2); z-index: 0;
+    }
+    .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-num {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: var(--white); border: 2px solid var(--grey2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; color: var(--blue);
+      margin: 0 auto 18px; position: relative; z-index: 2;
+    }
+    .step-num.active {
+      background: var(--blue); border-color: var(--blue); color: var(--white);
+      box-shadow: 0 4px 16px rgba(0,130,200,0.3);
+    }
+    .step h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step p { font-size: 13px; color: var(--grey3); line-height: 1.6; }
+
+    /* PRICING */
+    .pricing { background: var(--grey1); padding: 80px 5%; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .price-card {
+      background: var(--white); border: 1.5px solid var(--grey2); border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .price-card.featured { border-color: var(--blue); box-shadow: 0 8px 32px rgba(0,130,200,0.12); }
+    .price-badge {
+      display: inline-block; margin-bottom: 16px;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 20px;
+      background: rgba(0,130,200,0.1); color: var(--blue); border: 1px solid rgba(0,130,200,0.2);
+    }
+    .price-name { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .price-amount { font-size: 32px; font-weight: 800; color: var(--navy); letter-spacing: -1px; margin: 12px 0 6px; }
+    .price-amount span { font-size: 14px; font-weight: 500; color: var(--grey3); }
+    .price-desc { font-size: 13px; color: #4A5F78; line-height: 1.6; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--grey2); }
+    .price-features { list-style: none; }
+    .price-features li { font-size: 13px; color: #4A5F78; padding: 7px 0; border-bottom: 1px solid var(--grey2); }
+    .price-features li:last-child { border-bottom: none; }
+    .price-features li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* SIGNUP */
+    .signup {
+      background: var(--navy);
+      background-image: radial-gradient(ellipse 50% 80% at 90% 50%, rgba(0,168,232,0.07) 0%, transparent 70%);
+      padding: 80px 5%;
+    }
+    .signup-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .signup .section-eyebrow { color: var(--blue-lt); }
+    .signup .section-title { color: var(--white); margin-bottom: 14px; }
+    .signup .section-sub { color: rgba(255,255,255,0.55); }
+
+    .benefit-row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
+    .b-icon {
+      width: 36px; height: 36px; background: rgba(0,168,232,0.1); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+    }
+    .b-text h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+    .b-text p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    .form-card { background: var(--white); border-radius: 12px; padding: 34px; }
+    .form-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .form-subtitle { font-size: 13px; color: var(--grey3); margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; border: 1.5px solid var(--grey2); border-radius: var(--radius);
+      padding: 10px 13px; font-size: 14px; font-family: var(--font); color: var(--text);
+      background: var(--white); outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,130,200,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-submit {
+      width: 100%; background: var(--blue-lt); color: var(--navy); font-weight: 700;
+      font-size: 15px; padding: 14px; border-radius: var(--radius); border: none;
+      cursor: pointer; transition: background 0.2s; margin-top: 8px;
+    }
+    .form-submit:hover { background: #00BBF5; }
+    .form-disclaimer { font-size: 11px; color: var(--grey3); text-align: center; margin-top: 10px; line-height: 1.5; }
+
+    /* FOOTER */
+    footer {
+      background: #080F19; padding: 36px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-brand { color: rgba(255,255,255,0.35); font-size: 13px; }
+    .footer-brand strong { color: rgba(255,255,255,0.65); }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .hero, .signup-layout { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .fail-grid, .value-grid, .who-grid, .price-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .steps::before { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="34" height="34" rx="7" fill="#00A8E8"/>
+      <path d="M17 6C12.58 6 9 9.58 9 14c0 6.62 8 14 8 14s8-7.38 8-14c0-4.42-3.58-8-8-8zm0 10.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z" fill="#0D1B2A"/>
+    </svg>
+    <span class="logo-text">Lo<span>K8</span></span>
+  </a>
+  <ul>
+    <li><a href="#problem">Where evidence fails</a></li>
+    <li><a href="#who">Who we work with</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#signup" class="nav-cta">Submit a case →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Location Evidence Analysis · Australia</div>
+    <h1>You shouldn't be defending <em>someone else's</em> bad location evidence</h1>
+    <p class="hero-sub">
+      Investigators and loss adjusters are regularly handed GPS traces, cell-tower records, and device data to act on — without any independent verification of whether that evidence actually holds up. LoK8 tells you, before it matters.
+    </p>
+    <div class="hero-actions">
+      <a href="#signup" class="btn-primary">Submit a case for assessment</a>
+      <a href="#problem" class="btn-ghost">How location evidence fails →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="panel-bar">
+      <span class="panel-title">Evidence Integrity Check</span>
+      <span class="panel-live"><span class="dot"></span> Analysis active</span>
+    </div>
+
+    <div class="fail-item">
+      <span class="fail-icon">📍</span>
+      <div>
+        <div class="fail-label">GPS coordinate drift</div>
+        <div class="fail-desc">Device reported claimant location as 412m from incident site. Urban canyon multipath — not fraud indicator alone.</div>
+      </div>
+      <span class="fail-flag flag-amber">Explain first</span>
+    </div>
+
+    <div class="fail-item">
+      <span class="fail-icon">📶</span>
+      <div>
+        <div class="fail-label">Cell-tower record misread</div>
+        <div class="fail-desc">Prosecution/insurer report assigned single tower = single location. Incorrect — sector coverage spans 8.3 km arc.</div>
+      </div>
+      <span class="fail-flag flag-red">Claim fails</span>
+    </div>
+
+    <div class="fail-item">
+      <span class="fail-icon">⏱️</span>
+      <div>
+        <div class="fail-label">Timestamp timezone error</div>
+        <div class="fail-desc">Device log timestamps in UTC. Report assumed AEST. Creates 10-hour alibi discrepancy — not a location discrepancy.</div>
+      </div>
+      <span class="fail-flag flag-red">Claim fails</span>
+    </div>
+
+    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 11px; color: rgba(255,255,255,0.25); text-align: center;">
+      Illustrative examples — anonymised
+    </div>
+  </div>
+</section>
+
+<!-- WHERE LOCATION EVIDENCE FAILS -->
+<section class="edu" id="problem">
+  <div class="edu-eyebrow">Where evidence breaks down</div>
+  <div class="edu-title">The six most common ways location evidence fails in Australian claims</div>
+  <div class="edu-sub">
+    If you've ever been handed a GPS trace or cell-tower record and told to act on it, the errors below are happening in your caseload right now — often invisibly.
+  </div>
+
+  <div class="fail-grid">
+    <div class="fail-card">
+      <span class="fail-card-icon">📡</span>
+      <h3>Cell-tower misinterpretation</h3>
+      <p>A single cell-tower ping does not place a device at the tower's location. Coverage sectors can span kilometres. Reports that treat tower location as device location are routinely wrong.</p>
+      <span class="tag">Very common</span>
+    </div>
+    <div class="fail-card">
+      <span class="fail-card-icon">🏙️</span>
+      <h3>GPS multipath in urban areas</h3>
+      <p>In dense urban environments, GPS signals reflect off buildings and report positions 50–500m from the actual location. This "drift" is a physics problem, not a fraud indicator.</p>
+      <span class="tag">Frequently misread</span>
+    </div>
+    <div class="fail-card">
+      <span class="fail-card-icon">🕐</span>
+      <h3>Timestamp and timezone errors</h3>
+      <p>Device logs store time in UTC. Many reports assume local time. An AEST/UTC confusion introduces a 10-hour discrepancy that has nothing to do with the claimant's location.</p>
+      <span class="tag">Systematic error</span>
+    </div>
+    <div class="fail-card">
+      <span class="fail-card-icon">📱</span>
+      <h3>App-generated vs. raw GPS data</h3>
+      <p>Location data from apps (ride-share, delivery, social platforms) is often snapped to road networks or interpolated. It does not represent raw device coordinates and must not be treated as such.</p>
+      <span class="tag">Misunderstood</span>
+    </div>
+    <div class="fail-card">
+      <span class="fail-card-icon">🛰️</span>
+      <h3>Satellite imagery currency</h3>
+      <p>Commercially available satellite imagery may be 6–36 months old. Using it to assess "current" property condition or storm damage without verifying the capture date is a methodological failure.</p>
+      <span class="tag">Often missed</span>
+    </div>
+    <div class="fail-card">
+      <span class="fail-card-icon">🔗</span>
+      <h3>Correlation ≠ co-location</h3>
+      <p>Two devices pinging the same cell tower or base station does not establish they were in the same physical location. This error drives false fraud ring identifications.</p>
+      <span class="tag">High-stakes error</span>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="value">
+  <div class="section-eyebrow">What LoK8 delivers</div>
+  <div class="section-title">Confidence in contested location claims</div>
+  <p class="section-sub">We assess the location evidence in your case file and tell you clearly: does it hold, does it fail, and what does it actually mean for your investigation.</p>
+
+  <div class="value-grid">
+    <div class="value-card">
+      <div class="v-icon">🎯</div>
+      <h3>Reduced fraud exposure</h3>
+      <p>Independent geospatial verification identifies the location inconsistencies worth pursuing — before you commit investigation budget or make a settlement decision.</p>
+    </div>
+    <div class="value-card">
+      <div class="v-icon">⚡</div>
+      <h3>Faster triage decisions</h3>
+      <p>Know which claims need a field investigator and which can be resolved on location evidence alone. Stop spending $5,000 on surveillance for cases that a 48-hour desk assessment would have answered.</p>
+    </div>
+    <div class="value-card">
+      <div class="v-icon">📋</div>
+      <h3>Defensible, expert-grade reports</h3>
+      <p>Every assessment is produced by a qualified geospatial expert and structured to withstand challenge — in AFCA proceedings, litigation, or internal audit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="who" id="who">
+  <div style="margin-bottom: 48px;">
+    <div class="section-eyebrow">Who we work with</div>
+    <div class="section-title">Built for the people who actually investigate</div>
+    <p class="section-sub">Not procurement committees. Not corporate SIU directors. The investigators, adjusters, and fraud specialists who handle cases every day and need a reliable answer fast.</p>
+  </div>
+
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-avatar">🔍</div>
+      <h3>Insurance Investigators</h3>
+      <p>You've been handed a case with GPS data and cell-tower records and you need to know if they support or contradict the claim narrative.</p>
+      <ul>
+        <li>Verify location evidence before field deployment</li>
+        <li>Get a second expert opinion on ambiguous data</li>
+        <li>Document your methodology for file notes</li>
+      </ul>
+    </div>
+    <div class="who-card">
+      <div class="who-avatar">📊</div>
+      <h3>Loss Adjusters</h3>
+      <p>You're assessing property, motor, or liability claims where the claimant's location at a specific time is the central contested fact.</p>
+      <ul>
+        <li>Pre-assessment clarity on spatial evidence</li>
+        <li>Satellite imagery analysis for property claims</li>
+        <li>Independent verification to support your report</li>
+      </ul>
+    </div>
+    <div class="who-card">
+      <div class="who-avatar">🕵️</div>
+      <h3>Fraud Analysts & SIU</h3>
+      <p>You're reviewing a portfolio of claims for spatial patterns, coordinated fraud rings, or systematic location-evidence anomalies.</p>
+      <ul>
+        <li>Fraud ring mapping across claim portfolios</li>
+        <li>Statistical analysis of location clustering</li>
+        <li>Expert-level interpretation of device data patterns</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div style="text-align: center; margin-bottom: 52px;">
+    <div class="section-eyebrow" style="justify-content: center; display: block;">Process</div>
+    <div class="section-title" style="max-width: 500px; margin: 0 auto 12px;">From case submission to assessment in 48 hours</div>
+    <p class="section-sub" style="margin: 0 auto; text-align: center;">Secure, straightforward, no long onboarding. Submit the location evidence in your case file and receive a structured expert assessment.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num active">1</div>
+      <h3>Submit your case</h3>
+      <p>Provide the claim file, the location data you have, and what's contested. Encrypted, confidential submission.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>We analyse the evidence</h3>
+      <p>GPS traces, cell-tower records, device logs, satellite imagery, timestamps — every source interrogated by a geospatial expert.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Receive your report</h3>
+      <p>A structured written assessment: risk rating, evidence analysis, key findings, and recommended next steps. Delivered in 48 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Act with confidence</h3>
+      <p>Investigate, close, negotiate, or escalate — with documented geospatial analysis behind your decision. Expert testimony available if required.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div style="margin-bottom: 48px;">
+    <div class="section-eyebrow">Pricing</div>
+    <div class="section-title">Straightforward, per-case pricing</div>
+    <p class="section-sub">No retainers, no subscription lock-in. Pay per case, or arrange a volume arrangement if you have a regular caseload.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-badge">Standard</div>
+      <div class="price-name">Single Case Assessment</div>
+      <div class="price-amount">$1,200 <span>per case</span></div>
+      <div class="price-desc">For individual claims requiring a clear expert assessment of location evidence before an investigation or settlement decision.</div>
+      <ul class="price-features">
+        <li>Written expert assessment report</li>
+        <li>48-hour standard turnaround</li>
+        <li>GPS, cell-tower, device log analysis</li>
+        <li>Evidence risk rating</li>
+        <li>Recommended next steps</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge" style="background: rgba(0,130,200,0.15); border-color: rgba(0,130,200,0.3);">Most popular</div>
+      <div class="price-name">Complex Case Assessment</div>
+      <div class="price-amount">$2,500 <span>per case</span></div>
+      <div class="price-desc">For contested claims involving multiple data sources, satellite imagery, or cases likely to proceed to AFCA, litigation, or dispute resolution.</div>
+      <ul class="price-features">
+        <li>Everything in Standard</li>
+        <li>Satellite imagery analysis</li>
+        <li>Multi-source data reconciliation</li>
+        <li>Court-admissible report format</li>
+        <li>30-min debrief call with the analyst</li>
+        <li>Available for expert testimony</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-badge">Volume</div>
+      <div class="price-name">Caseload Arrangement</div>
+      <div class="price-amount" style="font-size: 22px; letter-spacing: -0.5px;">Let's talk <span>/ month</span></div>
+      <div class="price-desc">For investigators and adjusters with a regular flow of location-disputed cases. Discounted per-case rate, priority turnaround, and monthly reporting.</div>
+      <ul class="price-features">
+        <li>Discounted per-case rate</li>
+        <li>Priority 24-hour turnaround</li>
+        <li>Monthly portfolio review</li>
+        <li>Fraud pattern analysis across cases</li>
+        <li>Dedicated analyst contact</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="signup">
+  <div class="signup-layout">
+    <div>
+      <div class="section-eyebrow">Get started</div>
+      <div class="section-title">Submit your first case</div>
+      <p class="section-sub" style="margin-bottom: 36px;">Tell us what location evidence you're dealing with. We'll confirm what we can assess, the turnaround, and the cost — before any commitment.</p>
+
+      <div style="margin-top: 4px;">
+        <div class="benefit-row">
+          <div class="b-icon">⚡</div>
+          <div class="b-text"><h4>48-hour standard turnaround</h4><p>Most case assessments delivered within two business days of document receipt.</p></div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-icon">🔒</div>
+          <div class="b-text"><h4>Fully confidential</h4><p>All case materials handled under NDA. No data retained beyond the engagement.</p></div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-icon">📋</div>
+          <div class="b-text"><h4>Court-admissible output</h4><p>Reports prepared by a qualified expert witness and structured for legal proceedings if required.</p></div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-icon">💬</div>
+          <div class="b-text"><h4>Direct analyst access</h4><p>You work with the expert who assessed your case — not a support queue.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-title">Submit a case for assessment</div>
+      <div class="form-subtitle">We respond within one business day to confirm scope and cost.</div>
+
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First name *</label><input type="text" placeholder="James" required /></div>
+          <div class="form-group"><label>Last name *</label><input type="text" placeholder="O'Brien" required /></div>
+        </div>
+        <div class="form-group"><label>Work email *</label><input type="email" placeholder="james@investigationsco.com.au" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Your role *</label>
+            <select required>
+              <option value="">Select your role</option>
+              <option>Insurance Investigator</option>
+              <option>Loss Adjuster</option>
+              <option>Fraud Analyst</option>
+              <option>SIU Manager</option>
+              <option>Claims Manager</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Organisation</label><input type="text" placeholder="Company name" /></div>
+        </div>
+        <div class="form-group"><label>Claim / case type *</label>
+          <select required>
+            <option value="">Select a category</option>
+            <option>Motor — staged or location-disputed accident</option>
+            <option>Property — damage timing or location dispute</option>
+            <option>Workers' compensation — location / activity dispute</option>
+            <option>Liability — claimant location at time of incident</option>
+            <option>Suspected fraud ring — pattern analysis</option>
+            <option>Other / not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What location evidence do you have, and what's contested?</label>
+          <textarea placeholder="e.g. We have GPS trace from device and cell-tower records. Claimant says they were at location A but records appear to show location B. Not sure if that's a legitimate discrepancy or something to pursue..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit for Assessment →</button>
+        <div class="form-disclaimer">Confidential. No commitment required at this stage.<br>We confirm scope and cost before any work begins.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <strong>LoK8</strong> · Location Evidence Analysis for Insurance Investigations<br>
+    <span style="font-size:11px;">© 2026 LoK8. All rights reserved.</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#problem">Where evidence fails</a></li>
+    <li><a href="#who">Who we work with</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="mailto:hello@lok8.com.au">hello@lok8.com.au</a></li>
+  </ul>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Received — we\'ll confirm scope and cost within one business day';
+    btn.style.background = '#00C9A7';
+    btn.style.color = '#fff';
+    btn.disabled = true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>

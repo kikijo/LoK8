@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LoK8 (locate) — Alibi Audit · guided Proof Card</title>
+<meta name="description" content="LoK8 (pronounced ‘locate’). Apply PoLIEF — the Proof-of-Location Integrity Evaluation Framework — to a contested location claim. Surface hidden assumptions, score eight evidentiary dimensions, and generate a confidence-rated Proof Card." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #0F2740;
+    --slate-2: #1F3A5F;
+    --slate-3: #4B5C72;
+    --blue: #1F77D0;
+    --blue-2: #1862AC;
+    --parchment: #F7F4EE;
+    --paper: #FFFFFF;
+    --ink: #0F2740;
+    --muted: #6B7785;
+    --line: #E4DFD3;
+    --line-2: #D5CFC1;
+    --green: #1BA45A;
+    --amber: #E08A1E;
+    --red: #C0392B;
+    --soft-blue: #EAF1F8;
+    --soft-amber: #FBF1E0;
+    --soft-red: #F8E5E2;
+    --soft-green: #E5F4EC;
+    --serif: "Source Serif Pro", Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --maxw: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  header.top {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: saturate(140%) blur(6px);
+  }
+  header.top .row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-link svg { display: block; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--paper);
+    font-size: 12px; color: var(--slate-2);
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .nav-back { font-size: 13px; color: var(--slate-2); }
+  .nav-back:hover { color: var(--slate); text-decoration: none; }
+
+  /* Hero band */
+  .hero {
+    padding: 56px 0 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .grid {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    gap: 36px; align-items: end;
+  }
+  .eyebrow {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--slate-3); margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(34px, 4.6vw, 52px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--slate); margin: 0 0 16px; max-width: 800px;
+  }
+  .hero .lede {
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.5; color: var(--slate-2);
+    max-width: 720px; margin: 0;
+  }
+  .hero .frame {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .hero .frame .label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--slate-3); margin-bottom: 8px;
+  }
+  .hero .frame p {
+    font-family: var(--serif); font-style: italic; font-size: 17px;
+    color: var(--slate); margin: 0; line-height: 1.45;
+  }
+
+  /* Main grid */
+  main { padding: 36px 0 80px; }
+  main .grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 28px; align-items: start;
+  }
+  @media (max-width: 1080px) {
+    main .grid, .hero .grid { grid-template-columns: 1fr; }
+    aside.proof { position: static !important; }
+  }
+
+  .stack { display: grid; gap: 20px; }
+
+  section.panel, aside.proof {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px 30px;
+  }
+  section.panel h2, aside.proof h2 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 22px; line-height: 1.2; letter-spacing: -0.01em;
+    color: var(--slate); margin: 0 0 6px;
+  }
+  .section-intro {
+    margin: 0 0 22px;
+    color: var(--slate-2);
+    font-size: 14.5px; max-width: 720px;
+  }
+
+  /* Form fields */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .field { display: block; }
+  .field + .field { margin-top: 0; }
+  label.lbl {
+    display: block;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--slate-3); margin: 0 0 8px; font-weight: 600;
+  }
+  input[type="text"], input:not([type]), select, textarea {
+    width: 100%; padding: 11px 13px;
+    border-radius: var(--radius); border: 1px solid var(--line-2);
+    background: var(--paper); color: var(--ink);
+    font: inherit; outline: none; transition: border-color .12s ease, box-shadow .12s ease;
+    font-family: var(--sans);
+  }
+  textarea { min-height: 110px; resize: vertical; line-height: 1.55; }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31,119,208,0.14);
+  }
+  select { appearance: none; background-image:
+    linear-gradient(45deg, transparent 50%, var(--slate-3) 50%),
+    linear-gradient(135deg, var(--slate-3) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+  .example {
+    border-left: 2px solid var(--blue);
+    background: var(--soft-blue);
+    padding: 12px 14px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--slate-2); font-size: 13.5px;
+    margin-top: 12px;
+    font-family: var(--serif); font-style: italic;
+    line-height: 1.5;
+  }
+  .example strong { font-style: normal; color: var(--slate); }
+  .assumption-box {
+    border: 1px solid var(--line);
+    background: var(--parchment);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .assumption-box h3 {
+    font-family: var(--serif); font-weight: 600; font-size: 14px;
+    color: var(--slate); margin: 0 0 10px;
+  }
+  .checkbox-list { display: grid; gap: 8px; }
+  .check-row {
+    display: grid; grid-template-columns: 18px 1fr; gap: 10px;
+    align-items: start; color: var(--slate-2); font-size: 14px; line-height: 1.45;
+  }
+  .check-row input { width: auto; margin-top: 4px; }
+
+  /* PoLIEF dimensions */
+  .scale-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 16px;
+    font-size: 11.5px; color: var(--slate-2);
+    margin: 0 0 18px; padding: 12px 16px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--parchment);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .scale-legend span { display: inline-flex; gap: 6px; align-items: baseline; }
+  .scale-legend b {
+    font-family: var(--serif); font-weight: 700; font-size: 13px;
+    color: var(--slate); min-width: 10px;
+  }
+  .dimensions { display: grid; gap: 12px; }
+  .dimension-card {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; background: var(--paper);
+    display: grid; gap: 14px;
+  }
+  .dimension-head {
+    display: flex; justify-content: space-between; gap: 16px; align-items: start;
+  }
+  .dimension-title {
+    font-family: var(--serif); font-weight: 600; font-size: 16px;
+    color: var(--slate); letter-spacing: -0.01em;
+  }
+  .dimension-desc {
+    color: var(--slate-2); font-size: 13.5px; margin-top: 4px;
+  }
+  .score-row {
+    display: grid; grid-template-columns: 1fr 110px 110px; gap: 14px; align-items: center;
+  }
+  @media (max-width: 720px) { .score-row { grid-template-columns: 1fr; } }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    background: transparent; padding: 0; height: 24px;
+    width: 100%; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px; background: var(--line-2); border-radius: 2px;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 4px; background: var(--line-2); border-radius: 2px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--slate);
+    margin-top: -7px; border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--slate);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--slate);
+    border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--slate);
+  }
+  .score-pill {
+    display: inline-flex; justify-content: center; align-items: center;
+    padding: 8px 14px; border-radius: 999px;
+    font-family: var(--serif); font-weight: 700; font-size: 17px;
+    background: var(--parchment); color: var(--slate);
+    border: 1px solid var(--line);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .critical-toggle {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--slate-2);
+    text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+    cursor: pointer;
+  }
+  .critical-toggle input { width: auto; }
+
+  /* Buttons */
+  .actions {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: var(--radius);
+    font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .12s ease, color .12s ease, border-color .12s ease, transform .08s ease;
+  }
+  .btn.primary {
+    background: var(--slate); color: var(--parchment); border-color: var(--slate);
+  }
+  .btn.primary:hover { background: var(--blue); border-color: var(--blue); }
+  .btn.ghost { background: transparent; color: var(--slate); border-color: var(--slate); }
+  .btn.ghost:hover { background: var(--slate); color: var(--parchment); }
+  .btn:active { transform: translateY(1px); }
+
+  /* Proof card (aside) */
+  aside.proof {
+    position: sticky; top: 96px;
+  }
+  aside.proof .proof-eyebrow {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--slate-3); margin-bottom: 6px;
+  }
+  aside.proof p.section-intro { margin-bottom: 18px; }
+
+  .verdict-card {
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--parchment); padding: 18px;
+    display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .verdict-card.risk { background: var(--soft-red); border-color: #E7B0A8; }
+  .verdict-card.warn { background: var(--soft-amber); border-color: #EFC899; }
+  .verdict-card.good { background: var(--soft-green); border-color: #A8DBC0; }
+
+  .score-circle {
+    width: 102px; height: 102px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: conic-gradient(var(--slate) 0deg, var(--line-2) 0deg);
+    position: relative;
+  }
+  .score-circle::before {
+    content: "";
+    width: 78px; height: 78px; border-radius: 50%;
+    background: var(--paper); position: absolute;
+  }
+  .score-circle span {
+    position: relative;
+    font-family: var(--serif); font-weight: 700;
+    font-size: 28px; color: var(--slate);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .verdict-label {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 18px; letter-spacing: -0.01em; color: var(--slate);
+  }
+  .verdict-note {
+    font-size: 13.5px; color: var(--slate-2); margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  .insight {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--paper); padding: 16px 18px; margin-top: 14px;
+  }
+  .insight h3 {
+    font-family: var(--serif); font-weight: 600; font-size: 14px;
+    color: var(--slate); margin: 0 0 10px;
+  }
+  .mini-list {
+    margin: 0; padding-left: 18px; color: var(--slate-2); font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .mini-list li { margin-bottom: 6px; }
+  .mini-list li:last-child { margin-bottom: 0; }
+
+  .footer-note {
+    margin-top: 20px; text-align: center;
+    color: var(--slate-3); font-size: 12px;
+    font-style: italic; font-family: var(--serif);
+  }
+
+  /* Live indicator + smooth verdict transitions */
+  .proof-eyebrow { display: flex; align-items: center; gap: 8px; }
+  .live-dot {
+    display: inline-block; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--green);
+    animation: livepulse 1.8s ease-in-out infinite;
+  }
+  @keyframes livepulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .verdict-card { transition: background .35s ease, border-color .35s ease; }
+  .score-circle { transition: background .45s cubic-bezier(0.4,0,0.2,1); }
+  .score-circle span { transition: color .25s ease; }
+  .verdict-label { display: flex; align-items: center; gap: 10px; }
+  .trend {
+    font-size: 14px; font-weight: 600;
+    opacity: 0; transition: opacity .3s ease;
+    font-family: var(--sans);
+  }
+  .trend.up { color: var(--green); opacity: 1; }
+  .trend.down { color: var(--red); opacity: 1; }
+
+  /* Action checklist */
+  .progress-row {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; color: var(--slate-3);
+    text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
+    margin: 4px 0 12px;
+  }
+  .progress-track {
+    flex: 1; height: 4px; background: var(--line);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--green);
+    width: 0%; transition: width .35s ease;
+    border-radius: 2px;
+  }
+  .action-row {
+    display: grid; grid-template-columns: 20px 1fr; gap: 10px;
+    align-items: start; padding: 9px 0; cursor: pointer;
+    border-bottom: 1px dashed var(--line);
+  }
+  .action-row:last-child { border-bottom: none; }
+  .action-row input {
+    margin-top: 4px; width: auto; cursor: pointer;
+    accent-color: var(--green);
+  }
+  .action-row span {
+    font-size: 13.5px; color: var(--slate-2); line-height: 1.5;
+    transition: color .2s ease, text-decoration .2s ease, opacity .2s ease;
+  }
+  .action-row span.done {
+    color: var(--slate-3); text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  /* Export row */
+  .export-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 6px; margin-top: 16px;
+    padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  @media (max-width: 400px) { .export-row { grid-template-columns: repeat(2, 1fr); } }
+  .btn-mini {
+    padding: 9px 10px; border-radius: 6px;
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    background: var(--paper); color: var(--slate);
+    border: 1px solid var(--line-2); cursor: pointer;
+    transition: background .14s ease, color .14s ease, border-color .14s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-mini:hover { background: var(--slate); color: var(--parchment); border-color: var(--slate); }
+  .btn-mini:active { transform: translateY(1px); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--slate); color: var(--parchment);
+    padding: 11px 22px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity .26s ease, transform .26s ease;
+    z-index: 100;
+    box-shadow: 0 10px 26px rgba(15,39,64,0.22);
+  }
+  .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer.bottom {
+    padding: 28px 0 56px;
+    color: var(--slate-3); font-size: 12.5px;
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+  }
+  footer.bottom .row {
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="logo-link" href="index.html" aria-label="LoK8 — return to home">
+      <svg width="92" height="32" viewBox="0 0 92 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="14" y="25" text-anchor="end" font-family="'Helvetica Neue','SF Pro Display',-apple-system,Helvetica,Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="-1.5" fill="#0F2740">L</text>
+        <line x1="20" y1="3" x2="36" y2="3" stroke="#0F2740" stroke-width="1.2" stroke-linecap="square"/>
+        <circle cx="28" cy="15" r="10" fill="none" stroke="#0F2740" stroke-width="3"/>
+        <circle cx="28" cy="15" r="1.5" fill="#1F77D0"/>
+        <text x="40" y="25" text-anchor="start" font-family="'Helvetica Neue','SF Pro Display',-apple-system,Helvetica,Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="-1.5" fill="#0F2740">K8</text>
+      </svg>
+    </a>
+    <span class="pill"><span class="dot"></span>Alibi Audit · pilot prototype · not legal advice</span>
+    <a class="nav-back" href="index.html">← Return to LoK8</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow">Alibi Audit · guided PoLIEF assessment</div>
+        <h1>From a contested location claim to a confidence-rated Proof Card.</h1>
+        <p class="lede">A guided method for defence solicitors, investigators, claims integrity teams, and analysts. Deconstruct the claim, surface hidden assumptions, score eight evidentiary dimensions against PoLIEF, and identify the failure modes that would overturn the verdict.</p>
+      </div>
+      <div class="frame">
+        <div class="label">Core question</div>
+        <p>What would have to be true for this location claim to hold — and what would have to fail for it not to?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap grid">
+    <div class="stack">
+
+      <section class="panel">
+        <h2>1. Case details</h2>
+        <p class="section-intro">Define the location claim precisely before evaluating the evidence. Specificity here governs every score below.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="caseId">Case ID or matter name</label>
+            <input id="caseId" placeholder="e.g. R v Smith — preliminary alibi review" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="audience">Primary audience</label>
+            <select id="audience">
+              <option>Defence solicitor</option>
+              <option>Insurance investigator</option>
+              <option>Enterprise investigator</option>
+              <option>Police investigator</option>
+              <option>Judge or court</option>
+              <option>Lay client</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px;">
+          <label class="lbl" for="claim">Primary location claim</label>
+          <textarea id="claim" placeholder="e.g. The claimant was physically present at Northside Café between 22:12 and 23:04 on 12 May 2024, and could not therefore have been at the incident location at 22:37."></textarea>
+          <div class="example"><strong>Good claim format:</strong> who or what was where, during what exact time window, and why that matters.</div>
+        </div>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="field">
+            <label class="lbl" for="claimPurpose">What depends on this claim</label>
+            <select id="claimPurpose">
+              <option>Could not have committed alleged offence</option>
+              <option>Presence at workplace or site</option>
+              <option>Delivery or service occurred</option>
+              <option>Vehicle or asset was elsewhere</option>
+              <option>Internal investigation finding</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="certainty">Certainty being implied</label>
+            <select id="certainty">
+              <option>Possible</option>
+              <option>Probable</option>
+              <option>Highly probable</option>
+              <option>Presented as certain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="evaluator">Evaluator</label>
+            <input id="evaluator" placeholder="Name or team" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. The object being located</h2>
+        <p class="section-intro">Two failure modes recur. The location of a device, account, or vehicle is treated as the location of a person. And a person identified by another person is mistaken — through look-alikes, poor viewing conditions, suggestion, or witness motive.</p>
+        <div class="grid-3">
+          <div class="field">
+            <label class="lbl" for="objectType">Who or what is being located</label>
+            <select id="objectType">
+              <option>Person</option>
+              <option>Phone</option>
+              <option>Vehicle</option>
+              <option>Account</option>
+              <option>Wearable</option>
+              <option>Package or asset</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="objectId">How is it identified</label>
+            <select id="objectId">
+              <option>Direct human observation</option>
+              <option>Device ID or IMEI</option>
+              <option>Phone number or account</option>
+              <option>Vehicle registration or VIN</option>
+              <option>Login credentials</option>
+              <option>Unclear</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="possession">Could another party possess or use it</label>
+            <select id="possession">
+              <option>Unknown</option>
+              <option>No evidence of shared use</option>
+              <option>Possible shared use</option>
+              <option>Known shared use</option>
+              <option>Likely not personally attributable</option>
+            </select>
+          </div>
+        </div>
+        <div class="assumption-box">
+          <h3>Assumptions to test</h3>
+          <div class="checkbox-list assumption-inputs">
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the claimant and the device were together.">The claimant and the device were together.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the relevant account was used only by the claimant.">The relevant account was used only by the claimant.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the vehicle location reflects the claimant's location.">The vehicle location reflects the claimant’s location.</label>
+          </div>
+        </div>
+
+        <div class="assumption-box" id="personIdAssumptions" style="display:none;">
+          <h3>Witness identification — factors to test</h3>
+          <p style="font-size:13px; color:var(--slate-2); margin:0 0 10px; font-family:var(--serif); font-style:italic; line-height:1.5;">Eyewitness identification is among the most fragile forms of evidence. Tick the assumptions implicit in the current identification, then test them.</p>
+          <div class="checkbox-list assumption-inputs">
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the witness saw the claimant clearly — adequate distance, lighting, line-of-sight, and duration.">The witness saw the claimant clearly — distance, lighting, line-of-sight, duration.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the witness had prior familiarity with the claimant.">The witness was already familiar with the claimant.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes no one of similar appearance — including a twin, sibling, or close look-alike — could have been present.">No look-alike (twin, sibling, close resemblance) could have been present.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the witness was not exposed to suggestion, leading questions, post-event information, or photographs before identifying the claimant.">The witness was not exposed to suggestion or post-event information.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the witness has no motivation to identify the claimant inaccurately — no financial interest, ill-will, plea inducement, or duress.">The witness has no motive for inaccurate identification.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes there is no cross-race or unfamiliar-face effect operating on the identification.">No cross-race or unfamiliar-face effect is operating.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes witness memory was recorded promptly and is not subject to decay or contamination.">Witness memory was recorded promptly and is not subject to decay or contamination.</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3. Time and location evidence</h2>
+        <p class="section-intro">Record what generated the evidence, not only what it appears to show.</p>
+        <div class="grid-3">
+          <div class="field">
+            <label class="lbl" for="timeSource">Timestamp source</label>
+            <select id="timeSource">
+              <option>Device clock</option>
+              <option>Server clock</option>
+              <option>CCTV system clock</option>
+              <option>GPS time</option>
+              <option>Manual entry</option>
+              <option>Witness memory</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="clockSync">Clock synchronisation</label>
+            <select id="clockSync">
+              <option>Unknown</option>
+              <option>Independently verified</option>
+              <option>Assumed only</option>
+              <option>Known drift or offset</option>
+              <option>Conflicting clocks</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="locationMethod">Location method</label>
+            <select id="locationMethod">
+              <option>GPS</option>
+              <option>Cell tower</option>
+              <option>WiFi</option>
+              <option>Bluetooth</option>
+              <option>CCTV</option>
+              <option>ANPR</option>
+              <option>Rideshare or app log</option>
+              <option>Witness observation</option>
+              <option>Mixed sources</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px;">
+          <label class="lbl" for="evidenceSummary">Evidence currently available</label>
+          <textarea id="evidenceSummary" placeholder="e.g. Google Timeline screenshots, café EFTPOS receipt, one witness statement, CCTV still from nearby tram stop, phone call log, rideshare receipt."></textarea>
+        </div>
+        <div class="assumption-box">
+          <h3>Assumptions to test</h3>
+          <div class="checkbox-list assumption-inputs">
+            <label class="check-row"><input type="checkbox" value="The analysis assumes all relevant clocks were aligned.">All relevant clocks were aligned.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes the location method is precise enough for the claim being made.">The location method is precise enough for the claim being made.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes screenshots accurately reflect the original records.">Screenshots accurately reflect the original records.</label>
+            <label class="check-row"><input type="checkbox" value="The analysis assumes there was no upload lag, timezone issue, or delayed logging.">There was no upload lag, timezone issue, or delayed logging.</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>4. Score the eight PoLIEF dimensions</h2>
+        <p class="section-intro">Move the slider — or pick the calibrated word — for each dimension. Mark a dimension <em>critical</em> if a failure there could collapse the claim on its own.</p>
+        <div class="scale-legend" aria-hidden="true">
+          <span><b>0</b> Not assessed</span>
+          <span><b>1</b> Insufficient</span>
+          <span><b>2</b> Possible</span>
+          <span><b>3</b> Probable</span>
+          <span><b>4</b> Highly probable</span>
+          <span><b>5</b> Virtually certain</span>
+        </div>
+        <div id="dimensions" class="dimensions"></div>
+      </section>
+
+      <section class="panel">
+        <h2>5. Narrative and counterfactuals</h2>
+        <p class="section-intro">A defensible audit names what supports the claim <em>and</em> what would overturn it.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="supportNarrative">Why this claim may be supported</label>
+            <textarea id="supportNarrative" placeholder="e.g. Multiple independent sources place the claimant’s phone, payment card, and face in the café within the relevant time window."></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="breakNarrative">What would break this claim</label>
+            <textarea id="breakNarrative" placeholder="e.g. If the café CCTV clock is offset, or the phone was left with another person, the claim weakens substantially."></textarea>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="field">
+            <label class="lbl" for="alternateExplanations">Alternate explanations</label>
+            <textarea id="alternateExplanations" placeholder="e.g. Phone left behind; account used by another person; scheduled activity; location spoofing; delayed server logging; vehicle driven by another party."></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="missingEvidence">Missing evidence that should exist</label>
+            <textarea id="missingEvidence" placeholder="e.g. Raw Google Takeout data; original CCTV export; café staff statement; EFTPOS merchant record; rideshare backend logs."></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="generateBtn" type="button">Generate Proof Card</button>
+          <button class="btn ghost" id="resetBtn" type="button">Reset to sample</button>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="proof">
+      <div class="proof-eyebrow">Proof Card · live preview <span class="live-dot" aria-hidden="true"></span></div>
+      <h2>Verdict, confidence, failure modes.</h2>
+      <p class="section-intro">Updates in real time as you score, type, and tick. No button required.</p>
+
+      <div class="verdict-card" id="verdictCard">
+        <div class="score-circle" id="scoreCircle"><span id="scoreValue">—</span></div>
+        <div>
+          <div class="verdict-label">
+            <span id="resultLabel">Not assessed</span>
+            <span class="trend" id="trendIndicator" aria-live="polite"></span>
+          </div>
+          <div class="verdict-note" id="resultNote">Start scoring — the verdict updates as you go.</div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <h3>Hidden assumptions</h3>
+        <ul class="mini-list" id="assumptionList"><li>No assumptions selected yet.</li></ul>
+      </div>
+
+      <div class="insight">
+        <h3>Recommended next actions</h3>
+        <div class="progress-row">
+          <span id="progressText">no actions yet</span>
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+        </div>
+        <ul class="mini-list" id="actionList" style="padding-left: 0; list-style: none; margin: 0;"><li>Generated actions will appear here.</li></ul>
+        <div class="export-row">
+          <button class="btn-mini" type="button" id="copyBtn" title="Copy the checklist to your clipboard">Copy</button>
+          <button class="btn-mini" type="button" id="downloadBtn" title="Download as a text file">Download</button>
+          <button class="btn-mini" type="button" id="shareBtn" title="Open native share sheet — send to Notes, Reminders, Mail">Share</button>
+          <button class="btn-mini" type="button" id="emailBtn" title="Open an email pre-filled with the checklist">Email</button>
+        </div>
+      </div>
+
+      <div class="insight">
+        <h3>Who to contact</h3>
+        <ul class="mini-list" id="contactList"><li>Suggested contacts will appear here.</li></ul>
+      </div>
+
+      <p class="footer-note">Prototype only. This is not legal advice and does not determine guilt, innocence, liability, or factual truth.</p>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap row">
+    <div>© 2026 LoK8 Pty Ltd · PoLIEF and Proof Card are method names; admissibility is a matter for the court.</div>
+    <div><a href="mailto:hello@lok8.au">hello@lok8.au</a> · Melbourne, Australia</div>
+  </div>
+</footer>
+
+<script>
+  const dimensions = [
+    {
+      key: "claimClarity",
+      name: "Claim clarity",
+      desc: "Is the claim specific about who or what was where, when, and why it matters?",
+      example: "A weak claim says ‘I was nearby’. A stronger claim defines the precise location, time window, object, and consequence."
+    },
+    {
+      key: "locationQuality",
+      name: "Location quality",
+      desc: "Is the spatial evidence precise enough for the decision being made?",
+      example: "Cell tower data may not support room-level presence; CCTV may support direct presence if identity and time are reliable."
+    },
+    {
+      key: "temporalConsistency",
+      name: "Temporal consistency",
+      desc: "Do timestamps, movements, clock sources, and the sequence of events align?",
+      example: "Check clock drift, timezone offsets, upload delay, and whether travel between locations is physically plausible."
+    },
+    {
+      key: "objectIdentification",
+      name: "Object identification",
+      desc: "Is the located object clearly tied to the claimant or relevant asset?",
+      example: "A phone location is not automatically a person location unless possession is established."
+    },
+    {
+      key: "evidenceQuality",
+      name: "Evidence quality",
+      desc: "Are original records, provenance, and chain of custody available?",
+      example: "Raw exported logs are stronger than screenshots; independent sources are stronger than claimant-controlled sources."
+    },
+    {
+      key: "privacySecurity",
+      name: "Privacy and security",
+      desc: "Could the evidence have been spoofed, altered, accessed by another party, or exposed through unsafe handling?",
+      example: "Consider GPS spoofing, shared credentials, account compromise, and inappropriate disclosure."
+    },
+    {
+      key: "auditTransparency",
+      name: "Audit transparency",
+      desc: "Can a second evaluator understand and reproduce the reasoning?",
+      example: "A strong audit records assumptions, sources, uncertainty, and reasoning — not only a conclusion."
+    },
+    {
+      key: "decentralisation",
+      name: "Decentralisation (where applicable)",
+      desc: "Where multiple systems or parties are involved, is trust distributed or dependent on a single source?",
+      example: "Multiple independent sources can strengthen a claim — only if their independence is genuine."
+    }
+  ];
+
+  const scoreLabels = ["Not assessed", "Insufficient", "Possible", "Probable", "Highly probable", "Virtually certain"];
+
+  const dimensionContainer = document.getElementById("dimensions");
+  dimensions.forEach((dimension, index) => {
+    const card = document.createElement("div");
+    card.className = "dimension-card";
+    const optionsHtml = scoreLabels.map((label, i) => `<option value="${i}"${i === 3 ? " selected" : ""}>${label}</option>`).join("");
+    card.innerHTML = `
+      <div class="dimension-head">
+        <div>
+          <div class="dimension-title">${index + 1}. ${dimension.name}</div>
+          <div class="dimension-desc">${dimension.desc}</div>
+        </div>
+        <span class="score-pill" id="${dimension.key}Value">3</span>
+      </div>
+      <div class="score-row">
+        <input type="range" id="${dimension.key}" min="0" max="5" value="3" step="1" aria-label="${dimension.name} score" />
+        <select id="${dimension.key}Status" aria-label="${dimension.name} calibrated assessment">${optionsHtml}</select>
+        <label class="critical-toggle"><input type="checkbox" id="${dimension.key}Critical" /> Critical</label>
+      </div>
+      <div class="example"><strong>Example:</strong> ${dimension.example}</div>
+    `;
+    dimensionContainer.appendChild(card);
+    const slider = card.querySelector(`#${dimension.key}`);
+    const pill = card.querySelector(`#${dimension.key}Value`);
+    const select = card.querySelector(`#${dimension.key}Status`);
+    slider.addEventListener("input", () => {
+      pill.textContent = slider.value;
+      select.value = slider.value;
+    });
+    select.addEventListener("change", () => {
+      slider.value = select.value;
+      pill.textContent = select.value;
+    });
+  });
+
+  function value(id) { return document.getElementById(id).value.trim(); }
+  function checkedAssumptions() {
+    return [...document.querySelectorAll(".assumption-inputs input:checked")].map(input => input.value);
+  }
+  function scoreDimensions() {
+    return dimensions.map(d => ({
+      ...d,
+      score: Number(document.getElementById(d.key).value),
+      critical: document.getElementById(`${d.key}Critical`).checked
+    }));
+  }
+
+  function classifyScore(avg, criticalWeaknesses) {
+    if (criticalWeaknesses.length > 0) {
+      return {
+        label: "Structurally vulnerable",
+        note: "At least one critical dimension is weak enough to threaten the claim on its own.",
+        className: "risk"
+      };
+    }
+    if (avg >= 4.2) return { label: "Strongly supported", note: "The claim is well supported, subject to source verification.", className: "good" };
+    if (avg >= 3.1) return { label: "Provisionally supported", note: "The claim may hold; further verification is required.", className: "warn" };
+    if (avg >= 2.0) return { label: "Weak or incomplete", note: "The claim relies on unresolved assumptions or missing evidence.", className: "warn" };
+    return { label: "Insufficient to conclude", note: "The current evidence is not strong enough to support the claim.", className: "risk" };
+  }
+
+  function generateActions(scores, assumptions) {
+    const actions = [];
+    const contacts = [];
+    if (value("clockSync") !== "Independently verified") {
+      actions.push("Verify clock synchronisation across CCTV, device, server, payment, and platform records.");
+      contacts.push("CCTV owner; platform data custodian; digital forensic analyst; venue manager.");
+    }
+    if (value("possession") === "Unknown" || value("possession").includes("shared")) {
+      actions.push("Establish whether the claimant had exclusive possession of the device, account, or vehicle during the relevant period.");
+      contacts.push("Claimant; close contacts; employer; device owner; vehicle owner; account administrator.");
+    }
+    if (value("evidenceSummary").toLowerCase().includes("screenshot") || assumptions.some(a => a.includes("Screenshots"))) {
+      actions.push("Replace screenshots with original exports, raw logs, certified records, or platform-held backend data where available.");
+      contacts.push("Google Takeout or Apple data account holder; telecommunications provider; platform records team; instructing solicitor.");
+    }
+    if (["GPS", "Cell tower", "WiFi", "Bluetooth", "Mixed sources"].includes(value("locationMethod"))) {
+      actions.push("Document the known accuracy, uncertainty, and failure modes of the location method.");
+      contacts.push("Telecommunications expert; geospatial analyst; digital forensic expert; platform technical support.");
+    }
+    if (scores.find(s => s.key === "temporalConsistency" && s.score <= 2)) {
+      actions.push("Build a minute-by-minute timeline and test whether movement between claimed locations is physically plausible.");
+      contacts.push("Investigator; transport provider; rideshare company; public transport records custodian; mapping analyst.");
+    }
+    if (scores.find(s => s.key === "evidenceQuality" && s.score <= 2)) {
+      actions.push("Document chain of custody — identify who created, accessed, exported, altered, or interpreted each record.");
+      contacts.push("Evidence custodian; instructing solicitor; forensic examiner; platform administrator; investigator-in-charge.");
+    }
+    if (scores.find(s => s.key === "auditTransparency" && s.score <= 2)) {
+      actions.push("Record every assumption, source, inference, and uncertainty so a second evaluator can reproduce the reasoning.");
+      contacts.push("Lead investigator; reviewing lawyer; independent expert; case analyst.");
+    }
+    if (value("missingEvidence")) {
+      actions.push("Prioritise obtaining the missing evidence listed in the audit narrative.");
+    }
+
+    // Eyewitness identification — person identified by another person
+    const isEyewitness = value("objectType") === "Person" && value("objectId") === "Direct human observation";
+    if (isEyewitness) {
+      actions.push("Obtain a detailed witness statement covering viewing conditions: distance, duration, lighting, line-of-sight, weather, and obstructions.");
+      contacts.push("Eyewitness; investigating officer; venue manager; any other present third parties.");
+      if (assumptions.some(a => a.includes("look-alike"))) {
+        actions.push("Establish whether a sibling, twin, or close look-alike could reasonably have been in the area at the relevant time.");
+        contacts.push("Family members; close associates; community contacts; social-media records.");
+      }
+      if (assumptions.some(a => a.includes("motivation") || a.includes("inaccurate identification"))) {
+        actions.push("Investigate any motivation for inaccurate identification — financial interest, ill-will, plea inducement, or duress.");
+        contacts.push("Instructing solicitor; prosecutor or insurer where appropriate; the witness’s own representative.");
+      }
+      if (assumptions.some(a => a.includes("suggestion") || a.includes("post-event"))) {
+        actions.push("Review identification procedure for suggestion — photo arrays, lineups, leading questions, prior exposure to images of the claimant.");
+        contacts.push("Investigating officer; lineup administrator; instructing solicitor.");
+      }
+      if (assumptions.some(a => a.includes("cross-race") || a.includes("unfamiliar-face"))) {
+        actions.push("Consider expert evidence on cross-race or unfamiliar-face identification effects.");
+        contacts.push("Forensic psychologist with eyewitness-identification expertise.");
+      }
+      if (assumptions.some(a => a.includes("clearly") || a.includes("familiarity") || a.includes("decay"))) {
+        actions.push("Consider commissioning expert evidence on eyewitness reliability (Devlin / Wells / Loftus framework).");
+        contacts.push("Forensic psychologist; instructing solicitor; potentially a court-appointed expert.");
+      }
+    }
+
+    if (actions.length === 0) actions.push("Conduct an independent review of the strongest and weakest evidence sources before relying on this claim.");
+    if (contacts.length === 0) contacts.push("Reviewing lawyer; independent investigator; relevant data custodian; forensic analyst.");
+    return { actions: [...new Set(actions)], contacts: [...new Set(contacts)] };
+  }
+
+  function updatePersonIdVisibility() {
+    const objectType = document.getElementById("objectType").value;
+    const objectId = document.getElementById("objectId").value;
+    const block = document.getElementById("personIdAssumptions");
+    if (!block) return;
+    block.style.display = (objectType === "Person" && objectId === "Direct human observation") ? "" : "none";
+  }
+
+  function renderList(id, items) {
+    const list = document.getElementById(id);
+    list.innerHTML = "";
+    items.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  }
+
+  // Live updates, trend, checklist persistence, exports
+  let lastScore = null;
+  let toastTimer = null;
+
+  function debounce(fn, wait) {
+    let timeoutId;
+    return function() {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => fn.apply(this, arguments), wait);
+    };
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+  }
+
+  function caseKey() {
+    const id = document.getElementById("caseId").value.trim() || "default";
+    return "lok8-actions-" + id;
+  }
+  function getCompletedActions() {
+    try { return JSON.parse(localStorage.getItem(caseKey()) || "{}"); }
+    catch { return {}; }
+  }
+  function setCompletedActions(state) {
+    try { localStorage.setItem(caseKey(), JSON.stringify(state)); }
+    catch {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+
+  function renderActionList(actions) {
+    const list = document.getElementById("actionList");
+    const completed = getCompletedActions();
+    list.innerHTML = "";
+    if (!actions.length) {
+      const li = document.createElement("li");
+      li.style.padding = "8px 0";
+      li.innerHTML = '<span style="font-size:13.5px;color:var(--slate-3)">No recommended actions yet. Score the dimensions and tick the assumptions to begin.</span>';
+      list.appendChild(li);
+      updateProgress();
+      return;
+    }
+    actions.forEach((action) => {
+      const li = document.createElement("li");
+      li.style.padding = "0";
+      const isChecked = !!completed[action];
+      const row = document.createElement("label");
+      row.className = "action-row";
+      row.innerHTML = `<input type="checkbox" data-action="${escapeHtml(action)}" ${isChecked ? "checked" : ""}><span class="${isChecked ? "done" : ""}">${escapeHtml(action)}</span>`;
+      li.appendChild(row);
+      list.appendChild(li);
+      const checkbox = row.querySelector("input");
+      const label = row.querySelector("span");
+      checkbox.addEventListener("change", () => {
+        const state = getCompletedActions();
+        state[action] = checkbox.checked;
+        setCompletedActions(state);
+        label.classList.toggle("done", checkbox.checked);
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const checks = document.querySelectorAll("#actionList input[type=checkbox]");
+    const total = checks.length;
+    const done = [...checks].filter(c => c.checked).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("progressBar").style.width = pct + "%";
+    document.getElementById("progressText").textContent = total ? `${done} of ${total} completed` : "no actions yet";
+  }
+
+  function updateTrend(avg) {
+    const indicator = document.getElementById("trendIndicator");
+    if (!indicator) return;
+    if (lastScore === null || Math.abs(avg - lastScore) < 0.05) {
+      indicator.className = "trend";
+      indicator.textContent = "";
+    } else if (avg > lastScore) {
+      indicator.className = "trend up";
+      indicator.textContent = "▲";
+    } else {
+      indicator.className = "trend down";
+      indicator.textContent = "▼";
+    }
+    lastScore = avg;
+  }
+
+  function getChecklistText() {
+    const caseId = document.getElementById("caseId").value.trim() || "Untitled matter";
+    const claim = document.getElementById("claim").value.trim() || "(claim not specified)";
+    const evaluator = document.getElementById("evaluator").value.trim() || "(evaluator not specified)";
+    const verdict = document.getElementById("resultLabel").textContent;
+    const conf = document.getElementById("scoreValue").textContent;
+    const checkboxes = [...document.querySelectorAll("#actionList input[type=checkbox]")];
+    const assumptions = [...document.querySelectorAll("#assumptionList li")].map(li => li.textContent.trim());
+    const contacts = [...document.querySelectorAll("#contactList li")].map(li => li.textContent.trim());
+
+    let text = "";
+    text += "LoK8 — Alibi Audit · Proof Card\n";
+    text += "Generated " + new Date().toLocaleString("en-AU") + "\n";
+    text += "Evaluator: " + evaluator + "\n\n";
+    text += "Case: " + caseId + "\n\n";
+    text += "Claim:\n" + claim + "\n\n";
+    text += "Verdict: " + verdict + "\n";
+    text += "PoLIEF score: " + conf + " / 5.0\n\n";
+    text += "Hidden assumptions:\n";
+    assumptions.forEach(a => { text += "  • " + a + "\n"; });
+    text += "\nRecommended next actions:\n";
+    checkboxes.forEach(c => {
+      const mark = c.checked ? "[x]" : "[ ]";
+      text += "  " + mark + " " + c.getAttribute("data-action") + "\n";
+    });
+    text += "\nWho to contact:\n";
+    contacts.forEach(c => { text += "  • " + c + "\n"; });
+    text += "\n---\nGenerated by LoK8 (pronounced 'locate') · Prototype only. Not legal advice.\n";
+    return text;
+  }
+
+  async function copyChecklist() {
+    const text = getChecklistText();
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Copied to clipboard");
+    } catch {
+      showToast("Copy unavailable — try Download");
+    }
+  }
+
+  function downloadChecklist() {
+    const text = getChecklistText();
+    const caseId = (document.getElementById("caseId").value.trim() || "matter").replace(/[^A-Za-z0-9-]+/g, "-").slice(0, 60);
+    const filename = "LoK8-Proof-Card-" + caseId + ".txt";
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded");
+  }
+
+  async function shareChecklist() {
+    const text = getChecklistText();
+    const title = "LoK8 Proof Card — " + (document.getElementById("caseId").value.trim() || "Untitled matter");
+    if (navigator.share) {
+      try { await navigator.share({ title, text }); }
+      catch { /* user cancelled */ }
+    } else {
+      await copyChecklist();
+      showToast("Share unavailable — copied to clipboard");
+    }
+  }
+
+  function emailChecklist() {
+    const subject = "LoK8 Proof Card — " + (document.getElementById("caseId").value.trim() || "Untitled matter");
+    const body = getChecklistText();
+    const max = 1800;
+    const safeBody = body.length > max ? body.slice(0, max) + "\n\n(truncated — use Copy or Download for the full version)" : body;
+    window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(safeBody);
+  }
+
+  function generateProofCard() {
+    const scores = scoreDimensions();
+    const avg = scores.reduce((sum, d) => sum + d.score, 0) / scores.length;
+    const criticalWeaknesses = scores.filter(d => d.critical && d.score <= 2);
+    const classification = classifyScore(avg, criticalWeaknesses);
+    const assumptions = checkedAssumptions();
+    const { actions, contacts } = generateActions(scores, assumptions);
+
+    const scoreValue = document.getElementById("scoreValue");
+    const scoreCircle = document.getElementById("scoreCircle");
+    const resultLabel = document.getElementById("resultLabel");
+    const resultNote = document.getElementById("resultNote");
+
+    scoreValue.textContent = avg.toFixed(1);
+    const ringColor = classification.className === "good" ? "#1BA45A" :
+                      classification.className === "warn" ? "#E08A1E" :
+                      classification.className === "risk" ? "#C0392B" : "#0F2740";
+    scoreCircle.style.background = `conic-gradient(${ringColor} ${avg / 5 * 360}deg, #D5CFC1 0deg)`;
+    resultLabel.textContent = classification.label;
+    resultNote.textContent = classification.note;
+
+    const card = document.getElementById("verdictCard");
+    card.classList.remove("risk", "warn", "good");
+    card.classList.add(classification.className);
+
+    updateTrend(avg);
+    renderList("assumptionList", assumptions.length ? assumptions : ["No hidden assumptions ticked. Consider whether they have been tested or merely not yet identified."]);
+    renderActionList(actions);
+    renderList("contactList", contacts);
+  }
+
+  function resetSample() {
+    document.getElementById("caseId").value = "Sample matter — contested café alibi";
+    document.getElementById("claim").value = "The claimant was physically present at Northside Café between 22:12 and 23:04 on 12 May 2024, and could not therefore have been at the incident location at 22:37.";
+    document.getElementById("evaluator").value = "LoK8 demo evaluator";
+    document.getElementById("evidenceSummary").value = "Google Timeline screenshots; café EFTPOS receipt; one witness statement; CCTV still from a nearby tram stop; phone call log; rideshare receipt.";
+    document.getElementById("supportNarrative").value = "Several sources place the claimant — or claimant-associated objects — at or near the café within the relevant time window.";
+    document.getElementById("breakNarrative").value = "The claim weakens if the phone was not with the claimant, the CCTV timestamp is offset, or location records are screenshots without original metadata.";
+    document.getElementById("alternateExplanations").value = "Phone left with another party; account used by another party; delayed platform logging; GPS inaccuracy; incorrect CCTV clock.";
+    document.getElementById("missingEvidence").value = "Raw Google Takeout export; original CCTV export; venue staff statement; original EFTPOS merchant record; rideshare backend logs.";
+    document.querySelectorAll(".assumption-inputs input").forEach((input, index) => input.checked = index < 4);
+    lastScore = null;
+    generateProofCard();
+  }
+
+  function attachLiveListeners() {
+    const ids = ["caseId","audience","claim","claimPurpose","certainty","evaluator","objectType","objectId","possession","timeSource","clockSync","locationMethod","evidenceSummary","supportNarrative","breakNarrative","alternateExplanations","missingEvidence"];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const evt = (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type !== "checkbox")) ? "input" : "change";
+      el.addEventListener(evt, debounce(generateProofCard, 220));
+    });
+    // Immediate visibility update on object-type or identification-method change
+    ["objectType","objectId"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updatePersonIdVisibility);
+    });
+    dimensions.forEach(d => {
+      document.getElementById(d.key).addEventListener("input", debounce(generateProofCard, 80));
+      document.getElementById(d.key + "Critical").addEventListener("change", generateProofCard);
+      document.getElementById(d.key + "Status").addEventListener("change", generateProofCard);
+    });
+    document.querySelectorAll(".assumption-inputs input").forEach(el => {
+      el.addEventListener("change", generateProofCard);
+    });
+  }
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    generateProofCard();
+    showToast("Proof Card refreshed");
+  });
+  document.getElementById("resetBtn").addEventListener("click", resetSample);
+  document.getElementById("copyBtn").addEventListener("click", copyChecklist);
+  document.getElementById("downloadBtn").addEventListener("click", downloadChecklist);
+  document.getElementById("shareBtn").addEventListener("click", shareChecklist);
+  document.getElementById("emailBtn").addEventListener("click", emailChecklist);
+
+  attachLiveListeners();
+  updatePersonIdVisibility();
+  resetSample();
+</script>
+
+</body>
+</html>
