@@ -12,7 +12,6 @@
 !/.gitignore
 !/README.md
 !/index.html
-!/Website/
 !/insurance_fraud_landing.html
 !/expert_witness_portfolio.html
 
@@ -22,7 +21,13 @@
 !/PRODUCT/Tool/
 !/PRODUCT/Proof Cards/
 
-# 3. Never commit these, wherever they appear
+# 3. Internal documents that must never be republished
+/PRODUCT/Tool/*.docx
+/PRODUCT/Tool/*.xlsx
+/PRODUCT/Tool/*.xls
+/PRODUCT/Tool/*.csv
+
+# 4. Never commit these, wherever they appear
 .DS_Store
 ~$*
 *.icloud
@@ -30,3 +35,6 @@
 .env.*
 *.key
 *.pem
+.claude/
+*.bundle
+*.zip
