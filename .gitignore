@@ -1,0 +1,32 @@
+# LoK8 repo — ALLOWLIST
+# This repo is PUBLIC and served by GitHub Pages.
+# Everything in this folder is ignored by default; only the website/product
+# paths listed below with "!" can be committed. New folders (client files,
+# cases, interviews, notes) stay private automatically.
+# To publish something new, add a "!" line for it here on purpose.
+
+# 1. Ignore everything at the top level
+/*
+
+# 2. Allow the website and public product files
+!/.gitignore
+!/README.md
+!/index.html
+!/Website/
+!/insurance_fraud_landing.html
+!/expert_witness_portfolio.html
+
+!/PRODUCT/
+/PRODUCT/*
+!/PRODUCT/Site/
+!/PRODUCT/Tool/
+!/PRODUCT/Proof Cards/
+
+# 3. Never commit these, wherever they appear
+.DS_Store
+~$*
+*.icloud
+.env
+.env.*
+*.key
+*.pem
