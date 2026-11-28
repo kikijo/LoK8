@@ -880,3 +880,40 @@ ul.claims li::before { content: ''; position: absolute; left: 0; top: 1.45rem; w
 .proofrow .proofcol { width:100%; max-width:460px; }
 @media (max-width:960px) { .hero-art svg { max-width:180px; } }
 @media (max-width:480px) { .brand-logo svg { width:auto; height:28px; } .hero-art svg { max-width:130px; } }
+
+/* Enquiry form (29 Nov 2026): ivory card on the navy enquiries band */
+.contact .qform { max-width:520px; margin:2.4rem auto 0; background:var(--light); color:var(--navy); border-radius:10px; padding:26px; text-align:left; }
+.contact .qform h3 { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:600; color:var(--navy); margin:0 0 0.25rem; }
+.contact .qform p { max-width:none; margin:0; line-height:1.5; }
+.contact .qform .hint { font-size:0.9rem; color:var(--mid); margin:0 0 1.2rem; }
+.contact .qform .f { margin:0 0 1rem; }
+.contact .qform label, .contact .qform legend { display:block; font-size:0.84rem; font-weight:600; letter-spacing:0; color:var(--navy); margin:0 0 0.4rem; }
+.contact .qform fieldset { border:0; padding:0; margin:0 0 1rem; min-width:0; }
+.contact .qform .opt { display:flex; align-items:center; gap:10px; font-size:1rem; font-weight:400; margin:0 0 8px; cursor:pointer; }
+.contact .qform .opt:last-child { margin-bottom:0; }
+.contact .qform input[type=radio] { width:18px; height:18px; flex:none; margin:0; padding:0; accent-color:var(--navy); }
+.contact .qform input[type=text], .contact .qform input[type=email], .contact .qform select, .contact .qform textarea { width:100%; font:inherit; font-size:1rem; color:var(--navy); background:#fff; border:1px solid #CFC9BC; border-radius:6px; padding:0.75rem 0.9rem; }
+.contact .qform textarea { min-height:84px; resize:vertical; }
+.contact .qform input:focus, .contact .qform select:focus, .contact .qform textarea:focus { outline:2px solid var(--navy); outline-offset:1px; }
+.contact .qform .q-send { display:block; width:100%; margin-top:0.4rem; background:var(--navy); color:#fff; border:0; border-radius:6px; padding:0.95rem 1rem; font:inherit; font-weight:600; cursor:pointer; }
+.contact .qform .q-send:disabled { opacity:0.7; cursor:default; }
+.contact .qform .fine { font-size:0.84rem; color:var(--mid); margin:0.9rem 0 0; }
+.contact .qform .fine.err { color:#9B2C2C; font-weight:600; }
+.contact .qform .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.contact .qform [hidden] { display:none; }
+@media (max-width:480px) { .contact .qform { padding:20px; } }
+
+/* Checklist fixes (29 Nov 2026): readable coordinates with datum, fee labels, tagline in source case */
+.hero-coords { writing-mode:horizontal-tb; color:#55636F; font-size:0.72rem; letter-spacing:0.06em; right:4rem; bottom:2.2rem; white-space:nowrap; }
+@media (max-width:960px) { .hero-coords { right:1.5rem; bottom:1.2rem; } }
+@media (max-width:480px) { .hero-coords { white-space:normal; text-align:right; right:1rem; bottom:0.9rem; } .hero-coords .datum { display:block; } }
+.service-fee { font-size:0.78rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin:1.1rem 0 0.2rem; }
+.lockup .tagline { text-transform:uppercase; }
+
+/* Contrast (29 Nov 2026): small text at 4.5:1 or better */
+:root { --mid:#55636F; }
+.section-label, .vcard .hd, .ex .k, .scope .k, .k, .n, .tl-cap { color:#8A6420; }
+.services .section-label, .services .k, .services .n, .contact .section-label, .contact .k { color:var(--gold); }
+footer.site p { color:rgba(255,255,255,0.62); }
+.steps3 .n, .claim .k, .thesis .k { color:#8A6420; }
+.t-untested .s { color:#4A5764; }
