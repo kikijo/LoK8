@@ -917,3 +917,10 @@ ul.claims li::before { content: ''; position: absolute; left: 0; top: 1.45rem; w
 footer.site p { color:rgba(255,255,255,0.62); }
 .steps3 .n, .claim .k, .thesis .k { color:#8A6420; }
 .t-untested .s { color:#4A5764; }
+
+/* Who it is for (29 Nov 2026): four professional groups, then Individuals across the full row */
+#who .services-grid { grid-template-columns:repeat(4, 1fr); }
+#who .service-item:nth-child(5) { grid-column:1 / -1; }
+#who .service-item:nth-child(5) p { max-width:62ch; }
+@media (max-width:1100px) { #who .services-grid { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:960px) { #who .services-grid { grid-template-columns:1fr; } }
