@@ -917,3 +917,14 @@ ul.claims li::before { content: ''; position: absolute; left: 0; top: 1.45rem; w
 footer.site p { color:rgba(255,255,255,0.62); }
 .steps3 .n, .claim .k, .thesis .k { color:#8A6420; }
 .t-untested .s { color:#4A5764; }
+
+/* Pin-clock companion mark (decorative; the wordmark stays the main logo) */
+.pin-clock { display:block; color:#0F2740; height:auto; }
+.h-mark { display:flex; align-items:center; gap:0.7rem; }
+.pin-clock-sm { width:25px; height:32px; flex:none; }
+.has-watermark { position:relative; overflow:hidden; }
+.has-watermark > .sec-wrap { position:relative; z-index:1; }
+.pin-clock-wm { position:absolute; top:50%; right:4rem; width:220px; transform:translateY(-50%); opacity:0.06; pointer-events:none; z-index:0; }
+@media (max-width:1399px) { .pin-clock-wm { width:180px; right:3rem; } }
+@media (max-width:1239px) { .pin-clock-wm { display:none; } }
+@media (max-width:480px) { .pin-clock-sm { width:20px; height:26px; } .h-mark { gap:0.55rem; } }
