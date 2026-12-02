@@ -924,3 +924,26 @@ footer.site p { color:rgba(255,255,255,0.62); }
 #who .service-item:nth-child(5) p { max-width:62ch; }
 @media (max-width:1100px) { #who .services-grid { grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:960px) { #who .services-grid { grid-template-columns:1fr; } }
+
+/* Example box (1 Dec 2026): short note under the closing line */
+.ex .fix-note { margin-top:0.25rem; font-size:0.78rem; color:var(--mid); }
+
+/* Coordinates as wallpaper (2 Dec 2026): the original vertical PoLA style, in the grid-line colour */
+.hero-coords { writing-mode:vertical-rl; white-space:nowrap; text-align:start; color:var(--border); font-size:0.7rem; letter-spacing:0.12em; line-height:1.6; right:4rem; bottom:4rem; }
+.hero-coords .datum { display:inline; }
+@media (max-width:960px) { .hero-coords { right:0.75rem; bottom:2rem; } }
+@media (max-width:480px) { .hero-coords { white-space:nowrap; text-align:start; right:0.6rem; bottom:1.5rem; } .hero-coords .datum { display:inline; } }
+
+/* lo·cate (2 Dec 2026): beside the logo at every width, light, centred on the logo */
+.brand-logo { flex-direction:row; align-items:center; }
+.say-it { margin:0 0 0 15px; padding:0; align-self:center; font-size:0.82rem; line-height:1; font-weight:400; letter-spacing:0.06em; color:rgba(27,42,59,0.36); }
+@media (max-width:1180px) { .brand-logo { flex-direction:row; align-items:center; } .say-it { margin:0 0 0 13px; padding:0; align-self:center; font-size:0.78rem; } }
+@media (max-width:480px) { .say-it { margin-left:10px; font-size:0.7rem; } }
+
+/* Proof card (2 Dec 2026): 'Proof' leads its definition, upright and bold, so the sentence reads as one */
+.vcard .def.top { padding:1.1rem 1.2rem 0.3rem; }
+.vcard .def .term { font-style:normal; font-weight:700; }
+
+/* Hero plan drawing (2 Dec 2026): large enough to read on tablets and phones */
+@media (max-width:960px) { .hero-art svg { max-width:320px; } }
+@media (max-width:480px) { .hero-art svg { max-width:260px; } }
