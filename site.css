@@ -1426,3 +1426,12 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .ex2 .fix-note.plate-cap { text-align:left; margin:0; padding:0.9rem 0 0.2rem; }
 .ex2 .fix-note.plate-cap { font-family:'Playfair Display',serif; font-style:italic; font-size:0.78rem; color:#8A94A6; letter-spacing:0.02em; line-height:1.4; }
 .ex2 .fix-note.plate-cap span { font-style:normal; font-family:Inter,sans-serif; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:#A89A7A; }
+
+/* 10 Dec 2026: key sits under the example table, two keys side by side, at every width */
+.exwrap { flex-direction:column; align-items:center; }
+.exwrap .ex.ex2 { flex:none; }
+.kside { width:100%; max-width:470px; padding:0.9rem 0 0; border-left:none; border-top:1px solid #E6E1D6; display:grid; grid-template-columns:1fr 1fr; column-gap:1.4rem; }
+.kside .kt { grid-column:1 / -1; }
+.kside .kg { grid-row:2; } .kside .kg:nth-of-type(3) { grid-column:2; }
+.kside ul:nth-of-type(1) { grid-column:1; grid-row:3; } .kside ul:nth-of-type(2) { grid-column:2; grid-row:3; }
+@media (max-width:560px){ .kside { max-width:320px; column-gap:1rem; } }
