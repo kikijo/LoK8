@@ -1467,3 +1467,12 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .ex details.keybox > summary:hover { text-decoration:underline; text-underline-offset:3px; }
 .ex details.keybox .kside { max-width:none; border-top:0; padding:0 0 1rem; }
 .ex details.keybox .kside .kt { display:none; }
+
+/* 10 Dec 2026: Our services opener: purpose line, areas of work, invitation */
+.services h2.svc-lead { max-width:32ch; margin-bottom:1.2rem; }
+.services .svc-areas { list-style:none; margin:0 0 1.4rem; padding:0; max-width:900px; font-size:1.02rem; line-height:1.9; color:rgba(255,255,255,0.82); }
+.services .svc-areas li { display:inline; white-space:nowrap; }
+.services .svc-areas li:not(:last-child)::after { content:'\00b7'; color:var(--gold); font-weight:700; margin:0 0.6rem; }
+.services .svc-ask { font-size:1.02rem; color:rgba(255,255,255,0.7); margin:0 0 2.6rem; }
+.services .svc-ask a { color:var(--gold); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+.services .svc-ask a:hover { text-decoration-thickness:2px; }
