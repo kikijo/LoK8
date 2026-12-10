@@ -1492,3 +1492,7 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .ex2 .audit-card { background:var(--white); border:1px solid var(--border); text-align:left; max-width:470px; margin:1.6rem auto 0; padding:0 1.2rem; }
 .ex2 .audit-card .fix { margin-top:0; }
 @media (max-width:560px){ .ex2 details.howto > summary { letter-spacing:0.12em; padding:0.8rem 1.1rem; } }
+
+/* 10 Dec 2026: LoK8 logo inline in the claim label and button (letters sit on the text baseline) */
+.lk-inline { display:inline-block; height:1.55em; width:calc(1.55em * 745 / 348); vertical-align:-0.34em; margin:0 0.05em; }
+.ex2 details.howto > summary .lk-inline { height:1.65em; width:calc(1.65em * 745 / 348); vertical-align:-0.36em; }
