@@ -1042,10 +1042,6 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .stack-svg { display:block; width:100%; height:auto; max-width:640px; }
 .stack-list { display:none; list-style:none; margin:0; padding:0; }
 .stack-svg-m { display:none; width:100%; height:auto; max-width:420px; overflow:visible; }
-.stack-svg-m .lay { cursor:pointer; outline:none; }
-.stack-svg-m .tile { transition:transform .35s cubic-bezier(.22,1,.36,1); }
-.stack-svg-m .lay:hover .tile, .stack-svg-m .lay:focus .tile, .stack-svg-m .lay:active .tile { transform:translateY(-6px); }
-@media (prefers-reduced-motion: reduce) { .stack-svg-m .tile { transition:none; } }
 .layer-detail { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2.5rem; }
 .layer-detail > div { background:var(--white); border:1px solid var(--border); border-top:3px solid var(--c); padding:1.6rem 1.8rem; }
 .layer-detail h3 { margin:0.4rem 0 0.8rem; }
