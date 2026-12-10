@@ -1117,7 +1117,7 @@ footer.site p { color:rgba(255,255,255,0.62); }
 /* ===== 10 Dec 2026: key beside the example, muted ===== */
 .exwrap { display:flex; justify-content:center; align-items:flex-start; gap:1.4rem; margin-top:1rem; }
 .exwrap .ex { margin:0; flex:0 0 320px; }
-.kside { width:220px; padding:6.6rem 0 0 1.1rem; border-left:1px solid #E6E1D6; color:#8A94A6; }
+.kside { width:220px; padding:0 0 0 1.1rem; border-left:1px solid #E6E1D6; color:#8A94A6; }
 .kside .kt { font-size:0.58rem; letter-spacing:0.16em; text-transform:uppercase; color:#A89A7A; margin:0 0 0.5rem; }
 .kside .kg { font-size:0.6rem; font-weight:500; color:#98A2AE; margin:0.5rem 0 0.25rem; letter-spacing:0.04em; }
 .kside ul { list-style:none; margin:0 0 0.4rem; padding:0; }
