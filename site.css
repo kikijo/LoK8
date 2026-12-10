@@ -1510,3 +1510,17 @@ footer.site p { color:rgba(255,255,255,0.62); }
   .services .service-item { padding-top:1.4rem; padding-bottom:1.4rem; }
   .services .service-item h3 { font-size:1.2rem; margin-bottom:0.4rem; }
 }
+
+/* 10 Dec 2026: Reduce Motion visitors: finished cases, each with its outcome, cross-fading every 8 seconds. No drawing movement. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .hero4 .sc { opacity:0; animation:rmfade 56s linear infinite; }
+  .hero-art .hero4 .sc .vd { opacity:1 !important; }
+  .hero-art .hero4 .sc1 { animation-delay:0s; }
+  .hero-art .hero4 .sc2 { animation-delay:8s; }
+  .hero-art .hero4 .sc3 { animation-delay:16s; }
+  .hero-art .hero4 .sc4 { animation-delay:24s; }
+  .hero-art .hero4 .sc5 { animation-delay:32s; }
+  .hero-art .hero4 .sc6 { animation-delay:40s; }
+  .hero-art .hero4 .sc7 { animation-delay:48s; }
+  @keyframes rmfade { 0% { opacity:0; } 1.8% { opacity:1; } 14.3% { opacity:1; } 16.1% { opacity:0; } 100% { opacity:0; } }
+}
