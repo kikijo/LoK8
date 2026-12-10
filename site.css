@@ -1442,3 +1442,18 @@ footer.site p { color:rgba(255,255,255,0.62); }
 /* 10 Dec 2026: heading for the kinds strip; keep LoK8 capitalised inside uppercase labels */
 .frame .kinds-h { font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; font-weight:600; color:var(--navy); margin:0 0 0.35rem; letter-spacing:0; text-transform:none; }
 .nc { text-transform:none; }
+
+/* 10 Dec 2026: hero example simplified: heading, quote, expandable table */
+.ex .claim-h { font-family:'Inter',system-ui,sans-serif; font-size:0.95rem; font-weight:600; letter-spacing:0; text-transform:none; color:#8A6420; margin:0 0 0.4rem; }
+.ex details.howto { margin-top:0.2rem; }
+.ex details.howto > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; font-size:0.85rem; font-weight:600; color:#8A6420; padding:0.3rem 0 0.9rem; }
+.ex details.howto > summary::-webkit-details-marker { display:none; }
+.ex details.howto > summary::after { content:''; width:0.45rem; height:0.45rem; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
+.ex details.howto[open] > summary::after { transform:rotate(-135deg) translateY(-1px); }
+.ex details.howto > summary:hover { text-decoration:underline; text-underline-offset:3px; }
+.ex details.howto > summary:focus-visible { outline:2px solid #8A6420; outline-offset:3px; }
+/* proof diagram now in The method */
+.method-proof { max-width:340px; margin:2.2rem 0 2.4rem; }
+/* applications list now in Our services (navy) */
+.services .frame.svc-kinds { margin:-1.2rem 0 2.2rem; max-width:none; text-align:left; padding:0; }
+.services .frame.svc-kinds .kinds { color:var(--gold); }
