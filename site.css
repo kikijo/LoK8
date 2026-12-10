@@ -1524,3 +1524,9 @@ footer.site p { color:rgba(255,255,255,0.62); }
   .hero-art .hero4 .sc7 { animation-delay:48s; }
   @keyframes rmfade { 0% { opacity:0; } 1.8% { opacity:1; } 14.3% { opacity:1; } 16.1% { opacity:0; } 100% { opacity:0; } }
 }
+
+/* 10 Dec 2026: stacked steps on narrow screens: same left edge for every item */
+@media (max-width:960px) {
+  .steps3.four { grid-template-columns:1fr; }
+  .steps3 > div, .steps3 > div + div { padding:1.6rem 0; border-right:none; }
+}
