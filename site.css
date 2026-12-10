@@ -1457,3 +1457,13 @@ footer.site p { color:rgba(255,255,255,0.62); }
 /* applications list now in Our services (navy) */
 .services .frame.svc-kinds { margin:-1.2rem 0 2.2rem; max-width:none; text-align:left; padding:0; }
 .services .frame.svc-kinds .kinds { color:var(--gold); }
+
+/* 10 Dec 2026: clickable key inside the opened example */
+.ex details.keybox { border-top:1px solid #EFEBE3; margin:0.6rem -1.2rem 0; padding:0 1.2rem; }
+.ex details.keybox > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; font-weight:600; color:#8A6420; padding:0.75rem 0; }
+.ex details.keybox > summary::-webkit-details-marker { display:none; }
+.ex details.keybox > summary::after { content:''; width:0.4rem; height:0.4rem; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
+.ex details.keybox[open] > summary::after { transform:rotate(-135deg) translateY(-1px); }
+.ex details.keybox > summary:hover { text-decoration:underline; text-underline-offset:3px; }
+.ex details.keybox .kside { max-width:none; border-top:0; padding:0 0 1rem; }
+.ex details.keybox .kside .kt { display:none; }
