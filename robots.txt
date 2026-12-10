@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lok8.com.au/sitemap.xml
