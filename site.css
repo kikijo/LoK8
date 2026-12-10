@@ -1530,3 +1530,6 @@ footer.site p { color:rgba(255,255,255,0.62); }
   .steps3.four { grid-template-columns:1fr; }
   .steps3 > div, .steps3 > div + div { padding:1.6rem 0; border-right:none; }
 }
+
+/* 10 Dec 2026: takeaway line under the example table */
+.ex2 .audit-card .takeaway { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:0.95rem; line-height:1.45; color:var(--navy); margin:0 -1.2rem; padding:0.4rem 1.2rem 0.9rem; }
