@@ -1496,3 +1496,17 @@ footer.site p { color:rgba(255,255,255,0.62); }
 /* 10 Dec 2026: LoK8 logo inline in the claim label and button (letters sit on the text baseline) */
 .lk-inline { display:inline-block; height:1.55em; width:calc(1.55em * 745 / 348); vertical-align:-0.34em; margin:0 0.05em; }
 .ex2 details.howto > summary .lk-inline { height:1.65em; width:calc(1.65em * 745 / 348); vertical-align:-0.36em; }
+
+/* 10 Dec 2026: services, less text */
+.services h2.svc-lead { font-size:clamp(1.45rem,2.4vw,2.1rem); max-width:30ch; margin-bottom:1.1rem; }
+.services .svc-areas { display:flex; flex-wrap:wrap; gap:0.45rem; line-height:1.3; margin-bottom:1.3rem; }
+.services .svc-areas li { display:inline-block; font-size:0.82rem; color:rgba(255,255,255,0.88); border:1px solid rgba(200,151,58,0.45); border-radius:40px; padding:0.38rem 0.8rem; }
+.services .svc-areas li:not(:last-child)::after { content:none; }
+.services .svc-ask { font-size:0.95rem; }
+.service-item p { margin-bottom:0.5rem; }
+.svc-foot { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-top:1.1rem; }
+.svc-foot .service-fee, .svc-foot .service-link { margin:0; }
+@media (max-width:760px){
+  .services .service-item { padding-top:1.4rem; padding-bottom:1.4rem; }
+  .services .service-item h3 { font-size:1.2rem; margin-bottom:0.4rem; }
+}
