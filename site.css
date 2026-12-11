@@ -1584,3 +1584,14 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .recs-art .plate-cap { margin-top:0.9rem; }
 @media (max-width:960px) { .hero-art.recs-art svg.recs { max-width:560px; } }
 @media (max-width:600px) { .recs .ax text { font-size:12px; } .recs .ax .ax-min { display:none; } .hero-art.recs-art { margin:0 -0.6rem; } }
+
+/* 11 Dec 2026: element tiles as fill-level gauges. Empty = not yet examined, full = corroborated. */
+.tiles .tile { border-top:0; border-radius:10px; box-shadow:inset 0 0 0 1.5px var(--c); }
+.tiles .t-nye { --c:#C9CED4; background:#FFFFFF; }
+.tiles .t-nye .e, .tiles .t-nye .s { opacity:0.72; }
+.tiles .t-ass { --c:#9AA6B2; background:linear-gradient(to top,#E3E8ED 22%,#FFFFFF 22%); }
+.tiles .t-amb { --c:#C8973A; background:linear-gradient(to top,#F1DFB5 45%,#FFFFFF 45%); }
+.tiles .t-sup { --c:#5FA57C; background:linear-gradient(to top,#CBE6D2 70%,#FFFFFF 70%); }
+.tiles .t-cor { --c:#1F8A4C; background:#A9DDB7; }
+.tiles .t-cor .s { color:#145A34; } .tiles .t-cor .e { color:#2F5D45; }
+.tiles .t-sup .s { color:#2F6E49; }
