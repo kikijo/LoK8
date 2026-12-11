@@ -521,7 +521,7 @@ if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(functi
   form.addEventListener('input', function(){ if (msg.classList.contains('err')){ msg.textContent = ''; msg.className = 'fb-msg'; } });
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var data = { access_key: 'de553293-0311-4761-8249-8718d473bbba', subject: 'LoK8 feedback — Website', from_name: 'LoK8 feedback' }, any = false;
+    var data = { access_key: 'de553293-0311-4761-8249-8718d473bbba', subject: 'LoK8 feedback: Website', from_name: 'LoK8 feedback' }, any = false;
     Q.forEach(function(q){ var v = document.getElementById(q[0]).value.trim(); if (v) any = true; data[q[1]] = v || '(left blank)'; });
     if (!any){ msg.className = 'fb-msg err'; msg.textContent = 'Answer at least one question first.'; document.getElementById('fb-q2').focus(); return; }
     data['Permission to quote answers 1 and 3 anonymously'] = document.getElementById('fb-perm').checked ? 'Yes' : 'No';
