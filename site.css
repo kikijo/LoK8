@@ -1595,3 +1595,10 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .tiles .t-cor { --c:#1F8A4C; background:#A9DDB7; }
 .tiles .t-cor .s { color:#145A34; } .tiles .t-cor .e { color:#2F5D45; }
 .tiles .t-sup .s { color:#2F6E49; }
+
+/* 12 Dec 2026: hero as one continuous scene: four records fold into a list, the cell tower record carries its time to the
+   timeline and its coordinates to the map. Plays once, Replay button after, finished frame for Reduce Motion visitors. */
+.hero-art.recs-art svg.scene { overflow:hidden; }
+.plate-cap .replay { margin-left:.6rem; font:500 .72rem/1 Inter,system-ui,sans-serif; letter-spacing:.04em; color:#1B2A3B; background:#fff; border:1px solid #1B2A3B; border-radius:999px; padding:.45rem .85rem; cursor:pointer; vertical-align:middle; font-style:normal; }
+.plate-cap .replay:hover { background:#1B2A3B; color:#fff; }
+.plate-cap .replay:focus-visible { outline:2px solid #C8973A; outline-offset:2px; }
