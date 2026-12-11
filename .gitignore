@@ -21,6 +21,13 @@
 !/insurance_fraud_landing.html
 !/expert_witness_portfolio.html
 
+# Homepage hero photographs (invented, illustrative records)
+!/img/
+/img/*
+!/img/hero-receipt.webp
+!/img/hero-witness-statement.webp
+!/img/hero-access-log.webp
+
 !/PRODUCT/
 /PRODUCT/*
 !/PRODUCT/Site/
