@@ -1089,17 +1089,19 @@ footer.site p { color:rgba(255,255,255,0.62); }
   .steps3.four { grid-template-columns:1fr; }
   .layer-detail { grid-template-columns:1fr; }
   .lh { padding:1.2rem 1rem 1rem; }
-  .lh-swipe .slide { display:flex; justify-content:center; align-items:center; gap:12px; margin:0 0 0.9rem; font-family:'Inter',sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:#8A6420; }
+  .lh-swipe .slide { display:flex; justify-content:center; align-items:center; gap:10px; margin:0 0 0.7rem; font-family:'Inter',sans-serif; font-size:0.6rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; color:#A88A55; pointer-events:none; user-select:none; -webkit-user-select:none; transition:opacity .6s; }
+  .lh-swipe .slide .w-mouse { display:none; }
   .lh-swipe .slide.none { display:none; }
-  .lh-swipe .slide button { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; padding:0; background:#fff; border:1.5px solid var(--gold); color:var(--gold); cursor:pointer; transition:border-color .25s, color .25s, transform .15s; -webkit-tap-highlight-color:transparent; }
-  .lh-swipe .slide button:active { transform:scale(.94); }
-  .lh-swipe .slide button:disabled { border-color:#E4DDCC; color:#CFC6B2; cursor:default; }
-  .lh-swipe .slide button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .lh-swipe .slide.used { opacity:.35; }
+  .lh-scroll.can { cursor:grab; }
+  .lh-scroll.drag { cursor:grabbing; user-select:none; -webkit-user-select:none; }
+  .lh-scroll:focus-visible { outline:2px solid var(--gold); outline-offset:4px; border-radius:6px; }
   .lh-scroll { -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
   .lh-scroll.start { -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent); mask-image:linear-gradient(90deg,#000 80%,transparent); }
   .lh-scroll.end { -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%); mask-image:linear-gradient(90deg,transparent,#000 20%); }
   .lh-scroll.start.end { -webkit-mask-image:none; mask-image:none; }
 }
+@media (hover:hover) and (pointer:fine) { .lh-swipe .slide .w-touch { display:none; } .lh-swipe .slide .w-mouse { display:inline; } }
 @keyframes glow { 0%,100% { box-shadow:0 0 0 4px rgba(200,151,58,.10); } 50% { box-shadow:0 0 0 10px rgba(200,151,58,.20); } }
 @keyframes nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(-3px); } }
 @media (max-width: 600px) {
