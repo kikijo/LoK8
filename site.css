@@ -1602,3 +1602,6 @@ footer.site p { color:rgba(255,255,255,0.62); }
 .plate-cap .replay { margin-left:.6rem; font:500 .72rem/1 Inter,system-ui,sans-serif; letter-spacing:.04em; color:#1B2A3B; background:#fff; border:1px solid #1B2A3B; border-radius:999px; padding:.45rem .85rem; cursor:pointer; vertical-align:middle; font-style:normal; }
 .plate-cap .replay:hover { background:#1B2A3B; color:#fff; }
 .plate-cap .replay:focus-visible { outline:2px solid #C8973A; outline-offset:2px; }
+
+/* Legal disclaimer in the footer */
+footer.site p.legal { max-width:720px; margin:0 auto 1rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.15); font-size:0.8rem; line-height:1.6; }
